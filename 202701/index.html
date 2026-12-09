@@ -70,29 +70,17 @@ p { margin: 0 0 12px; }
   padding: 16px;
 }
 
-/* ファーストビュー */
-.hero {
-  margin: -16px -16px 0;
-  padding: 32px 20px 28px;
-  background: var(--navy);
-  color: var(--white);
+/* ファーストビュー（スマホは縦長、PCは横長のバナー画像） */
+.hero { margin: -16px -16px 0; }
+.hero-banner img { width: 100%; height: auto; }
+.hero .btn { margin: 16px auto 6px; width: calc(100% - 32px); }
+.hero-by { margin: 0 0 4px; font-size: 13px; text-align: center; color: var(--muted); }
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-.hero-lead { margin: 0 0 10px; font-size: 14px; font-weight: 500; color: var(--mustard); letter-spacing: 0.04em; }
-.hero-title { margin: 0 0 14px; font-size: 28px; line-height: 1.45; font-weight: 700; }
-.hero-sub { margin: 0 0 20px; font-size: 15px; line-height: 1.8; }
-.hero-dates {
-  margin: 0 0 4px;
-  padding: 14px 16px;
-  border-radius: 8px;
-  background: var(--white);
-  color: var(--navy);
-}
-.hero-dates ul { list-style: none; margin: 0; padding: 0; }
-.hero-dates li { font-size: 17px; font-weight: 700; line-height: 1.7; }
-.hero-dates .note { margin: 4px 0 0; }
-.hero .btn { background: var(--mustard); border-color: var(--mustard); color: var(--navy); margin: 20px auto 10px; }
-.hero-safe { margin: 0; font-size: 14px; text-align: center; font-weight: 700; }
-.hero-by { margin: 10px 0 0; font-size: 12px; text-align: center; line-height: 1.7; opacity: 0.9; }
 
 /* 見出し */
 h2 {
@@ -415,9 +403,8 @@ h3 {
     max-height: calc(100vh - 32px);
     overflow-y: auto;
   }
-  .hero { margin: 0; padding: 40px 40px 32px; border-radius: 8px; }
-  .hero-title { font-size: 36px; }
-  .hero-dates { max-width: 520px; }
+  .hero { margin: 0; }
+  .hero-banner img { border-radius: 8px; }
   .steps { flex-direction: row; gap: 28px; }
   .steps li { flex: 1 1 0; display: flex; align-items: center; justify-content: center; }
   .steps li:not(:last-child)::after {
@@ -465,16 +452,13 @@ h3 {
 
     <!-- ① ファーストビュー -->
     <section class="hero">
-      <p class="hero-lead">美容室専門のマーケティング会社が教える</p>
-      <h1 class="hero-title">ひとりオーナーのための、<br>美容室AI対策セミナー</h1>
-      <p class="hero-sub">ChatGPTなどのAIに、あなたのサロンを紹介してもらうための準備を、やさしく解説します</p>
-      <div class="hero-dates">
-        <ul id="heroDates"></ul>
-        <p class="note">オンライン（Zoom）／参加無料／<span id="heroDatesNote"></span></p>
-      </div>
+      <h1 class="visually-hidden">ひとりオーナーのための、美容室AI対策 無料オンラインセミナー</h1>
+      <picture class="hero-banner">
+        <source media="(min-width: 1024px)" srcset="assets/banner_pc.jpg" width="2000" height="1250">
+        <img src="assets/banner_sp.jpg" width="1080" height="1760" alt="ひとりでサロンを営むオーナーさんへ。美容室専門のマーケティング会社が教える、ひとりオーナーのための美容室AI対策 無料オンラインセミナー。ChatGPTなどのAIに、あなたのサロンを紹介してもらうための準備を、やさしく解説します。AIが苦手な方も大丈夫、発信まで手が回らない方にも、参加無料・オンライン開催。講師は株式会社P.C.C. 代表取締役 橋口朋浩。美容室の集客支援15年以上、支援してきたサロン300店舗以上、BEST SALON REPORT 月間25万UU。1月26日（火）14:00〜、1月29日（金）19:00〜、オンライン（Zoom）、2日とも同じ内容です。" fetchpriority="high">
+      </picture>
       <a href="#apply" class="btn js-to-form">無料で参加を申し込む</a>
-      <p class="hero-safe">AIが苦手な方も大丈夫です。</p>
-      <p class="hero-by">講師：株式会社P.C.C. 代表取締役 橋口朋浩<br>しつこい営業はいたしません</p>
+      <p class="hero-by">しつこい営業はいたしません</p>
     </section>
 
     <!-- ② こんな方におすすめ -->
@@ -562,7 +546,7 @@ h3 {
             <li><span>BEST SALON REPORT</span> <span>月間25万UU</span></li>
           </ul>
           <p>2006年に株式会社P.C.C.を設立し、2008年に美容室情報サイト「BEST SALON REPORT」を立ち上げ。15年以上にわたって美容室の集客とブランドづくりを支援し、全国300店舗以上のサロンに関わってきました。サロンの強みやこだわりを取材して言葉にし、お客様に届ける仕組みづくりに取り組んでいます。</p>
-          <p class="speaker-note">※実績は2026年10月時点</p>
+          <p class="speaker-note">※実績は2026年12月時点</p>
         </div>
       </div>
     </section>
@@ -714,13 +698,14 @@ h3 {
 
   // 日時の表示（ファーストビュー・開催概要・フォームの選択肢）
   var heroDates = document.getElementById('heroDates');
+  var heroDatesNote = document.getElementById('heroDatesNote');
   var outlineDates = document.getElementById('outlineDates');
   var dateChoices = document.getElementById('dateChoices');
-  document.getElementById('heroDatesNote').textContent = CONFIG.SAME_CONTENT_NOTE;
+  if (heroDatesNote) heroDatesNote.textContent = CONFIG.SAME_CONTENT_NOTE;
   CONFIG.DATES.forEach(function (d) {
     var li = document.createElement('li');
     li.textContent = '2027年' + d.label;
-    heroDates.appendChild(li);
+    if (heroDates) heroDates.appendChild(li);
 
     var line = document.createElement('div');
     line.textContent = '2027年' + d.label;
