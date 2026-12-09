@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="ひとりオーナーのための、美容室AI対策セミナー（無料・オンライン）。ChatGPTなどのAIに、あなたのサロンを紹介してもらうための準備を、やさしく解説します。">
+<title>【無料オンラインセミナー】ひとりオーナーのための、美容室AI対策セミナー｜BEST SALON REPORT</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+// ボタンのクリックやページ情報を自動で収集しない（入力内容をMetaに送らないため）
+fbq('set', 'autoConfig', false, '1094075379729123');
+fbq('init', '1094075379729123');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1094075379729123&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+:root {
+  --navy: #24325B;
+  --beige: #F4EEE3;
+  --white: #FFFFFF;
+  --cream: #FBF7F0;
+  --salmon: #E8A99A;
+  --mustard: #E3C766;
+  --text: #24325B;
+  --muted: #5A6480;
+  --error: #C0392B;
+  --border: #D9D3C7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--beige);
+  color: var(--text);
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--navy); }
+
+p { margin: 0 0 12px; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--white);
+  padding: 16px;
+}
+
+/* ファーストビュー */
+.hero {
+  margin: -16px -16px 0;
+  padding: 32px 20px 28px;
+  background: var(--navy);
+  color: var(--white);
+}
+.hero-lead { margin: 0 0 10px; font-size: 14px; font-weight: 500; color: var(--mustard); letter-spacing: 0.04em; }
+.hero-title { margin: 0 0 14px; font-size: 28px; line-height: 1.45; font-weight: 700; }
+.hero-sub { margin: 0 0 20px; font-size: 15px; line-height: 1.8; }
+.hero-dates {
+  margin: 0 0 4px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--navy);
+}
+.hero-dates ul { list-style: none; margin: 0; padding: 0; }
+.hero-dates li { font-size: 17px; font-weight: 700; line-height: 1.7; }
+.hero-dates .note { margin: 4px 0 0; }
+.hero .btn { background: var(--mustard); border-color: var(--mustard); color: var(--navy); margin: 20px auto 10px; }
+.hero-safe { margin: 0; font-size: 14px; text-align: center; font-weight: 700; }
+.hero-by { margin: 10px 0 0; font-size: 12px; text-align: center; line-height: 1.7; opacity: 0.9; }
+
+/* 見出し */
+h2 {
+  margin: 40px 0 16px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* 枠 */
+.wall {
+  background: var(--cream);
+  border-left: 4px solid var(--salmon);
+  border-radius: 4px;
+  padding: 16px 18px;
+}
+.note { font-size: 14px; color: var(--muted); }
+
+/* おすすめリスト */
+.point { list-style: none; margin: 0; padding: 0; }
+.point li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+}
+.point li:last-child { margin-bottom: 0; }
+.point li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.65em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mustard);
+}
+
+/* 探し方の流れ */
+.steps { list-style: none; margin: 16px 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+.steps li {
+  position: relative;
+  padding: 10px 14px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  background: var(--white);
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+}
+.steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  margin-left: -7px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 9px solid var(--salmon);
+}
+
+/* 学べること */
+.learn { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.learn li { padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--cream); }
+.learn-no { display: block; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.learn h3 { margin: 2px 0 6px; font-size: 17px; }
+.learn p { margin: 0; font-size: 15px; }
+
+/* 事例 */
+.case { margin-bottom: 16px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; }
+.case-salon { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+.case h3 { margin: 0 0 10px; font-size: 17px; }
+.case p { font-size: 15px; }
+.case p:last-child { margin-bottom: 0; }
+.case-voice { padding: 12px 14px; border-radius: 4px; background: var(--cream); }
+.case-voice span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+/* 開催概要 */
+.outline { width: 100%; border-collapse: collapse; font-size: 15px; }
+.outline th, .outline td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.outline th { width: 5.5em; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.flow { margin: 0; padding-left: 1.4em; }
+.flow li { margin-bottom: 6px; }
+
+/* ボタン */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  min-height: 52px;
+  margin: 24px auto;
+  padding: 12px 24px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { opacity: 0.88; }
+.btn:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+
+.btn-line {
+  min-height: 48px;
+  margin: 8px auto 0;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 15px;
+}
+
+/* 登壇者 */
+.speaker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.speaker-pic {
+  width: 220px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.speaker-text { text-align: center; }
+.speaker-text p { margin: 0; font-size: 15px; text-align: left; }
+.speaker-text .speaker-role { margin: 0 0 4px; font-size: 14px; line-height: 1.7; color: var(--muted); text-align: center; }
+.speaker-text .speaker-name { margin: 0 0 12px; font-size: 22px; letter-spacing: 0.08em; }
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.badges li {
+  padding: 4px 12px;
+  border: 1px solid var(--salmon);
+  border-radius: 4px;
+  background: var(--cream);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.speaker-text .speaker-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+/* フォーム */
+.form-box {
+  background: var(--cream);
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  padding: 20px 16px;
+}
+.form-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  text-align: center;
+}
+.field { margin-bottom: 18px; }
+.field > label,
+.field > .label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.req, .opt {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.7;
+  vertical-align: 1px;
+}
+.req { background: var(--navy); color: var(--white); }
+.opt { background: var(--border); color: var(--navy); }
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #A9A396;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+}
+.field select { margin-bottom: 8px; }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input::placeholder,
+.field textarea::placeholder { color: #8C8C8C; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { outline: 2px solid var(--navy); outline-offset: 0; }
+.field.has-error input,
+.field.has-error textarea { border-color: var(--error); }
+.sub-label { display: block; margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  margin-bottom: 6px;
+  border: 1px solid #A9A396;
+  border-radius: 4px;
+  background: var(--white);
+  cursor: pointer;
+  font-weight: 400;
+}
+.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--navy); flex-shrink: 0; }
+.choice.is-closed { opacity: 0.5; cursor: not-allowed; }
+
+.purpose { margin: 0 0 8px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+.error-msg {
+  display: none;
+  margin-top: 4px;
+  color: var(--error);
+  font-size: 14px;
+  font-weight: 700;
+}
+.field.has-error .error-msg { display: block; }
+
+.form-error {
+  display: none;
+  margin: 0 0 8px;
+  color: var(--error);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.form-error.is-visible { display: block; }
+
+.form-box .btn { margin: 8px auto; max-width: none; }
+.after-note { margin: 0; font-size: 13px; text-align: center; color: var(--muted); }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form-done,
+.form-closed {
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.line-area { margin-top: 20px; text-align: center; }
+.line-area p { margin: 0; font-size: 14px; }
+
+/* フッター */
+.footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  border-top: 3px solid var(--salmon);
+  background: var(--white);
+  text-align: center;
+  font-size: 14px;
+}
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.rights { margin: 0; font-size: 12px; color: var(--muted); }
+
+/* PC */
+@media screen and (min-width: 1024px) {
+  /* PCはフォームが常に右側に見えているので、フォームへ移動するボタンは出さない */
+  .js-to-form { display: none; }
+  .container {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 24px;
+  }
+  .leftcontainer { flex: 1 1 70%; min-width: 0; }
+  .rightcontainer {
+    flex: 0 0 30%;
+    max-width: 360px;
+    position: sticky;
+    top: 16px;
+    /* フォームが画面より長いときもボタンまで届くように */
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  .hero { margin: 0; padding: 40px 40px 32px; border-radius: 8px; }
+  .hero-title { font-size: 36px; }
+  .hero-dates { max-width: 520px; }
+  .steps { flex-direction: row; gap: 28px; }
+  .steps li { flex: 1 1 0; display: flex; align-items: center; justify-content: center; }
+  .steps li:not(:last-child)::after {
+    left: auto;
+    right: -20px;
+    top: 50%;
+    bottom: auto;
+    margin: -7px 0 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 9px solid var(--salmon);
+    border-right: 0;
+  }
+  .speaker {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+  .speaker-pic { flex-shrink: 0; }
+  .speaker-text,
+  .speaker-text .speaker-role { text-align: left; }
+  .badges { flex-wrap: nowrap; justify-content: flex-start; }
+  .badges li {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 8px;
+    text-align: center;
+  }
+  .badges li span:last-child { font-size: 15px; }
+}
+
+/* スマホ */
+@media screen and (max-width: 1023px) {
+  .rightcontainer { margin-top: 40px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <main class="leftcontainer">
+
+    <!-- ① ファーストビュー -->
+    <section class="hero">
+      <p class="hero-lead">美容室専門のマーケティング会社が教える</p>
+      <h1 class="hero-title">ひとりオーナーのための、<br>美容室AI対策セミナー</h1>
+      <p class="hero-sub">ChatGPTなどのAIに、あなたのサロンを紹介してもらうための準備を、やさしく解説します</p>
+      <div class="hero-dates">
+        <ul id="heroDates"></ul>
+        <p class="note">オンライン（Zoom）／参加無料／<span id="heroDatesNote"></span></p>
+      </div>
+      <a href="#apply" class="btn js-to-form">無料で参加を申し込む</a>
+      <p class="hero-safe">AIが苦手な方も大丈夫です。</p>
+      <p class="hero-by">講師：株式会社P.C.C. 代表取締役 橋口朋浩<br>しつこい営業はいたしません</p>
+    </section>
+
+    <!-- ② こんな方におすすめ -->
+    <section>
+      <h2>ひとりでサロンを営む、こんなオーナーさんへ</h2>
+      <div class="wall">
+        <ul class="point">
+          <li>「AI対策」が気になるけれど、何から始めればいいか分からない</li>
+          <li>施術も経営もひとりなので、発信に時間をかけられない</li>
+          <li>最近、新規のお客様が減ってきたと感じている</li>
+          <li>技術やこだわりには自信があるのに、クーポンの価格で比べられてしまう</li>
+          <li>自分の強みを、うまく言葉にできていない</li>
+          <li>ホットペッパー・Googleマップ・Instagram・ホームページで、書いていることがばらばら</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ③ お客様の探し方の変化 -->
+    <section>
+      <h2>お客様は、AIに「相談」してから美容室を選ぶ時代へ</h2>
+      <p>これまでお客様は、ホットペッパーや検索結果でサロンのページを一つずつ見比べて、自分に合うお店を探していました。</p>
+      <p>いまは、ChatGPTなどのAIに「白髪を暗く染めたくない」「ひとりの美容師さんにずっと担当してほしい」といった細かい希望をそのまま相談し、合いそうなサロンを教えてもらう人が増えてきています。</p>
+      <ol class="steps">
+        <li>AIに悩みや希望を相談する</li>
+        <li>合いそうなサロンを、理由つきで教えてもらう</li>
+        <li>HP・ホットペッパー・Instagramで確かめる</li>
+        <li>予約する</li>
+      </ol>
+      <p>AIは、サロンの名前だけでなく「なぜそのサロンがおすすめなのか」まで説明します。だからこそ、<strong>あなたのこだわりが、AIに伝わる言葉でネット上にあること</strong>が大切になります。ひとりで営むサロンは、オーナーのこだわりがはっきりしている分、AIに伝わりやすい強みを持っています。</p>
+    </section>
+
+    <!-- ④ セミナーで学べること -->
+    <section>
+      <h2>60分で分かる、3つのこと</h2>
+      <ol class="learn">
+        <li>
+          <span class="learn-no">POINT 01</span>
+          <h3>AIがサロンを選んで紹介する仕組み</h3>
+          <p>ChatGPTなどのAIが、どんな情報をもとにサロンをおすすめしているのか。実際のAIの回答画面を見ながら、専門用語を使わずに解説します。</p>
+        </li>
+        <li>
+          <span class="learn-no">POINT 02</span>
+          <h3>ひとりサロンの「強み」の見つけ方</h3>
+          <p>どんなお客様に来てほしいか、そのお客様にとってのあなたの強みは何か。具体的な例を見ながら、一緒に考えます。</p>
+        </li>
+        <li>
+          <span class="learn-no">POINT 03</span>
+          <h3>今日からできる、発信の整え方</h3>
+          <p>ホットペッパー、Googleマップ、Instagram、ホームページ。少ない時間で、どこから、何をそろえればいいのかをお伝えします。</p>
+        </li>
+      </ol>
+      <p class="note" style="margin-top:12px">アンケートにお答えいただいた方には、当日の資料をお送りします。</p>
+      <a href="#apply" class="btn js-to-form">無料で参加を申し込む</a>
+    </section>
+
+    <!-- ⑤ 事例 -->
+    <section>
+      <h2>強みを言葉にしたサロンに、起きていること</h2>
+      <div class="case">
+        <p class="case-salon">barber nil様（武蔵小杉・1席のみのプライベート理容室）</p>
+        <h3>ひとりで営むサロンが、大手クーポンサイトに頼らず集客</h3>
+        <p>「雨」をテーマにした1席だけのメンズ専門バーバー。お店のこだわりを言葉にしてメディアで発信し、「武蔵小杉 理容室」などのGoogle検索で上位に表示されるようになりました。</p>
+        <p>大手広告を使わずに毎月安定して新規のお客様が来店し、カット8,800円という価格でも、予約は2ヶ月先まで埋まる人気店に成長しています。</p>
+      </div>
+      <div class="case">
+        <p class="case-salon">ZA/ZA AOYAMA様（東京・青山）</p>
+        <h3>サロン紹介記事がAIの引用元に選ばれ、来店につながりました</h3>
+        <p>ChatGPTなどのAIで美容室を探す人が増えていると感じ、AI検索の対策が必要だと考えていたZA/ZA AOYAMA様。BEST SALON REPORTの記事がAIの引用元によく使われていることに着目し、掲載を決めました。掲載後は、AI検索やGoogle検索をきっかけに来店されるお客様が増え、効果を実感されています。</p>
+        <p class="case-voice">「これからは、自分のお店をAIにどう紹介してもらうかを決めて、情報発信することがとても大切だと思います。」<span>トップスタイリスト 小原様</span></p>
+      </div>
+      <p class="note">※掲載の事例は個別のものです。同じ効果を保証するものではありません。</p>
+    </section>
+
+    <!-- ⑥ 講師紹介 -->
+    <section>
+      <h2>講師紹介</h2>
+      <div class="speaker">
+        <div class="speaker-pic"><img src="../assets/hashiguchi.jpg" width="1080" height="1080" alt="株式会社P.C.C. 代表取締役 橋口 朋浩"></div>
+        <div class="speaker-text">
+          <p class="speaker-role">株式会社P.C.C. 代表取締役<br>美容室情報サイト「BEST SALON REPORT」運営</p>
+          <h3 class="speaker-name">橋口 朋浩</h3>
+          <ul class="badges">
+            <li><span>美容室の集客支援</span> <span>15年以上</span></li>
+            <li><span>支援サロン</span> <span>300店舗以上</span></li>
+            <li><span>BEST SALON REPORT</span> <span>月間25万UU</span></li>
+          </ul>
+          <p>2006年に株式会社P.C.C.を設立し、2008年に美容室情報サイト「BEST SALON REPORT」を立ち上げ。15年以上にわたって美容室の集客とブランドづくりを支援し、全国300店舗以上のサロンに関わってきました。サロンの強みやこだわりを取材して言葉にし、お客様に届ける仕組みづくりに取り組んでいます。</p>
+          <p class="speaker-note">※実績は2026年10月時点</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑦ 開催概要・申込の流れ -->
+    <section>
+      <h2>開催概要</h2>
+      <table class="outline">
+        <tr><th scope="row">日時</th><td id="outlineDates"></td></tr>
+        <tr><th scope="row">形式</th><td>オンライン（Zoom）。お店からでも、ご自宅からでも参加できます</td></tr>
+        <tr><th scope="row">参加費</th><td>無料</td></tr>
+        <tr><th scope="row">対象</th><td>ひとりで営む美容室・理容室のオーナー様</td></tr>
+        <tr><th scope="row">講師</th><td>株式会社P.C.C. 代表取締役 橋口朋浩</td></tr>
+        <tr><th scope="row">主催</th><td>株式会社P.C.C.（BEST SALON REPORT運営）</td></tr>
+      </table>
+      <h3 style="margin-top:28px">お申し込みの流れ</h3>
+      <ol class="flow">
+        <li>お申し込みフォームに、お名前・サロン名・メールアドレスなどを入力して送信</li>
+        <li>参加用のZoomのURLと、参加の手順をメールでお送りします</li>
+        <li>前日と当日に、リマインドのメールをお送りします</li>
+        <li>当日は、時間になったらURLを押すだけで参加できます</li>
+      </ol>
+      <a href="#apply" class="btn js-to-form">無料で参加を申し込む</a>
+    </section>
+  </main>
+
+  <!-- ⑧ 申し込みフォーム -->
+  <aside class="rightcontainer" id="apply">
+    <div class="form-box" id="formBox">
+      <p class="form-title"><strong>セミナーお申し込み</strong></p>
+
+      <form id="applyForm" novalidate>
+        <div class="field" data-field="date">
+          <span class="label" id="dateLabel">参加希望日<span class="req">必須</span></span>
+          <div role="radiogroup" aria-labelledby="dateLabel" id="dateChoices"></div>
+          <p class="error-msg" id="err-date"></p>
+        </div>
+
+        <div class="field" data-field="name">
+          <label for="name">お名前<span class="req">必須</span></label>
+          <input type="text" id="name" name="name" placeholder="例）山田 花子" autocomplete="name" maxlength="50" aria-describedby="err-name">
+          <p class="error-msg" id="err-name"></p>
+        </div>
+
+        <div class="field" data-field="salon">
+          <label for="salon">サロン名<span class="req">必須</span></label>
+          <input type="text" id="salon" name="salon" placeholder="例）Hair Salon ◯◯" autocomplete="organization" maxlength="100" aria-describedby="err-salon">
+          <p class="error-msg" id="err-salon"></p>
+        </div>
+
+        <div class="field" data-field="area">
+          <span class="label" id="areaLabel">サロンの所在地<span class="opt">任意</span></span>
+          <label class="sub-label" for="pref">都道府県</label>
+          <select id="pref" name="pref" aria-describedby="areaLabel">
+            <option value="">選択してください</option>
+          </select>
+          <label class="sub-label" for="city">市区町村</label>
+          <input type="text" id="city" name="city" placeholder="例）横浜市、武蔵野市" autocomplete="address-level2" maxlength="50">
+        </div>
+
+        <div class="field" data-field="position">
+          <label for="position">役職<span class="opt">任意</span></label>
+          <input type="text" id="position" name="position" placeholder="例）オーナー" autocomplete="organization-title" maxlength="50">
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="email">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="email" name="email" placeholder="例）info@example.com" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="err-email">
+          <p class="error-msg" id="err-email"></p>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="phone">携帯電話番号<span class="req">必須</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="例）090-1234-5678" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="err-phone">
+          <p class="error-msg" id="err-phone"></p>
+        </div>
+
+        <div class="field" data-field="question">
+          <label for="question">当日聞きたいこと<span class="opt">任意</span></label>
+          <textarea id="question" name="question" placeholder="例）AIはどんな情報を参考にしているのか知りたい" maxlength="1000"></textarea>
+        </div>
+
+        <div class="field" data-field="agree">
+          <span class="label">プライバシーポリシーへの同意<span class="req">必須</span></span>
+          <p class="purpose">ご入力いただいた情報は、セミナーのご案内・リマインド・アンケート・資料送付に使用します。所在地は、地域ごとの集計にのみ使用します</p>
+          <label class="choice"><input type="checkbox" id="agree" name="agree" value="1" aria-describedby="err-agree"><span><a href="https://www.pccinc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span></label>
+          <p class="error-msg" id="err-agree"></p>
+        </div>
+
+        <!-- 迷惑な自動送信対策（人には見えない項目） -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="btn" id="submitBtn">無料で参加を申し込む</button>
+        <p class="after-note">お申し込み後、参加URLと参加の手順をメールでお送りします</p>
+      </form>
+    </div>
+
+    <div class="line-area">
+      <p>LINEからもお申し込みいただけます</p>
+      <a href="#" class="btn btn-line" id="lineBtn" target="_blank" rel="noopener">LINEで申し込む</a>
+    </div>
+  </aside>
+</div>
+
+<!-- ⑨ フッター -->
+<footer class="footer">
+  <ul>
+    <li><a href="https://www.bestsalonreport.jp" target="_blank" rel="noopener">BEST SALON REPORT</a></li>
+    <li><a href="https://www.pccinc.jp/" target="_blank" rel="noopener">株式会社P.C.C.</a></li>
+    <li><a href="https://www.pccinc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a></li>
+  </ul>
+  <p class="rights">© 2027 株式会社P.C.C. All Rights Reserved.</p>
+</footer>
+
+<script>
+(function () {
+  // ===== 差し替える値はここだけ =====
+  var CONFIG = {
+    // Google Apps Script ウェブアプリのURL（202701/gas/Code.gs をデプロイしたときの …/exec のURL）
+    GAS_URL: '',
+    // セミナー専用のLINE友だち追加URL（11月と同じ）
+    LINE_URL: 'https://lin.ee/wntrqKD',
+    // ピクセルのイベントに付ける名前（11月LPと区別するため）
+    CONTENT_NAME: 'BSRセミナー_2027-01',
+    // 開催日（どちらも仮）。value は gas/Code.gs の DATES と同じにする
+    // 2日目を録画配信にするときは label を「1月29日（金）19:00〜20:00（録画配信）」のように変え、
+    // SAME_CONTENT_NOTE も合わせて直す
+    DATES: [
+      { value: '2027-01-26', label: '1月26日（火）14:00〜15:00', start: '2027-01-26T14:00:00+09:00' },
+      { value: '2027-01-29', label: '1月29日（金）19:00〜20:00', start: '2027-01-29T19:00:00+09:00' }
+    ],
+    SAME_CONTENT_NOTE: '2日とも同じ内容です'
+  };
+  // =================================
+
+  var PREFS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+
+  function track(name, isCustom) {
+    if (typeof fbq !== 'function') return;
+    fbq(isCustom ? 'trackCustom' : 'track', name, { content_name: CONFIG.CONTENT_NAME });
+  }
+
+  function isStarted(d) { return Date.now() >= new Date(d.start).getTime(); }
+  function openDates() { return CONFIG.DATES.filter(function (d) { return !isStarted(d); }); }
+
+  // 日時の表示（ファーストビュー・開催概要・フォームの選択肢）
+  var heroDates = document.getElementById('heroDates');
+  var outlineDates = document.getElementById('outlineDates');
+  var dateChoices = document.getElementById('dateChoices');
+  document.getElementById('heroDatesNote').textContent = CONFIG.SAME_CONTENT_NOTE;
+  CONFIG.DATES.forEach(function (d) {
+    var li = document.createElement('li');
+    li.textContent = '2027年' + d.label;
+    heroDates.appendChild(li);
+
+    var line = document.createElement('div');
+    line.textContent = '2027年' + d.label;
+    outlineDates.appendChild(line);
+
+    var label = document.createElement('label');
+    label.className = 'choice';
+    var input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'date';
+    input.value = d.value;
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(d.label));
+    if (isStarted(d)) {
+      input.disabled = true;
+      label.classList.add('is-closed');
+      label.appendChild(document.createTextNode('（受付終了）'));
+    }
+    dateChoices.appendChild(label);
+  });
+  var outlineNote = document.createElement('div');
+  outlineNote.className = 'note';
+  outlineNote.textContent = '※' + CONFIG.SAME_CONTENT_NOTE + '。ご都合のよい日をお選びください';
+  outlineDates.appendChild(outlineNote);
+
+  var prefSelect = document.getElementById('pref');
+  PREFS.forEach(function (p) {
+    var o = document.createElement('option');
+    o.value = p;
+    o.textContent = p;
+    prefSelect.appendChild(o);
+  });
+
+  var form = document.getElementById('applyForm');
+  var formBox = document.getElementById('formBox');
+  var submitBtn = document.getElementById('submitBtn');
+  var formError = document.getElementById('formError');
+  var submitting = false;
+
+  var lineBtn = document.getElementById('lineBtn');
+  lineBtn.href = CONFIG.LINE_URL;
+  // LINEボタンのクリック（申し込み完了ではないので CompleteRegistration とは分ける）
+  lineBtn.addEventListener('click', function () { track('SeminarLineClick', true); });
+
+  // 「無料で参加を申し込む」→ フォームへスクロール（マイクロCV：申込ボタンのクリック）
+  Array.prototype.forEach.call(document.querySelectorAll('.js-to-form'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      track('SeminarCTAClick', true);
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // マイクロCV：フォームの入力開始（1回だけ）
+  var formStarted = false;
+  form.addEventListener('focusin', function (e) {
+    if (formStarted || e.target.id === 'website') return;
+    formStarted = true;
+    track('SeminarFormStart', true);
+  });
+
+  function showClosed() {
+    formBox.innerHTML = '<p class="form-closed">お申し込みの受付は終了しました。</p>';
+  }
+
+  if (!openDates().length) {
+    showClosed();
+    return;
+  }
+
+  // 申し込みごとのID（同じ申し込みでイベントを2回発火させないため）
+  function newId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+  }
+  var submissionId = newId();
+
+  // 全角の数字・記号を半角に
+  function toHalf(s) {
+    return s.replace(/[０-９Ａ-Ｚａ-ｚ＠．＿＋]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    }).replace(/[ー－―‐−]/g, '-');
+  }
+
+  function getUtm() {
+    var params = new URLSearchParams(location.search);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+    var utm = {};
+    keys.forEach(function (k) { utm[k] = (params.get(k) || '').slice(0, 200); });
+    return utm;
+  }
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var PHONE_RE = /^0[6789]0-?\d{4}-?\d{4}$/;
+
+  function setError(key, msg) {
+    var field = form.querySelector('[data-field="' + key + '"]');
+    var el = document.getElementById('err-' + key);
+    if (!field || !el) return;
+    field.classList.toggle('has-error', !!msg);
+    el.textContent = msg || '';
+  }
+
+  function collect() {
+    var checked = form.querySelector('input[name="date"]:checked');
+    return {
+      date: checked ? checked.value : '',
+      name: form.elements.name.value.trim(),
+      salon: form.elements.salon.value.trim(),
+      pref: form.elements.pref.value,
+      city: form.elements.city.value.trim(),
+      position: form.elements.position.value.trim(),
+      email: toHalf(form.elements.email.value.trim()),
+      phone: toHalf(form.elements.phone.value.trim()),
+      question: form.elements.question.value.trim(),
+      agree: form.elements.agree.checked
+    };
+  }
+
+  function validate(d) {
+    var errors = {};
+    var open = openDates().some(function (x) { return x.value === d.date; });
+    if (!d.date) errors.date = '参加希望日を選択してください';
+    else if (!open) errors.date = 'この日の受付は終了しました。別の日をお選びください';
+    if (!d.name) errors.name = 'お名前を入力してください';
+    if (!d.salon) errors.salon = 'サロン名を入力してください';
+    if (!d.email) errors.email = 'メールアドレスを入力してください';
+    else if (!EMAIL_RE.test(d.email)) errors.email = 'メールアドレスの形式が正しくありません';
+    if (!d.phone) errors.phone = '携帯電話番号を入力してください';
+    else if (!PHONE_RE.test(d.phone)) errors.phone = '携帯電話番号の形式が正しくありません（例：090-1234-5678）';
+    if (!d.agree) errors.agree = 'プライバシーポリシーへの同意が必要です';
+    ['date', 'name', 'salon', 'email', 'phone', 'agree'].forEach(function (k) { setError(k, errors[k]); });
+    return errors;
+  }
+
+  // 入力し直したらその項目のエラーを消す
+  form.addEventListener('input', function (e) {
+    var field = e.target.closest('.field');
+    if (field && field.classList.contains('has-error')) setError(field.getAttribute('data-field'), '');
+  });
+  form.addEventListener('change', function (e) {
+    var field = e.target.closest('.field');
+    if (field && field.classList.contains('has-error')) setError(field.getAttribute('data-field'), '');
+  });
+
+  // 申し込み完了イベント（送信成功時だけ・1申し込みにつき1回だけ）
+  // 入力内容（氏名・メール・電話・サロン名・所在地など）は一切渡さない
+  function trackComplete(id) {
+    var key = 'bsr_seminar_2027_01_tracked';
+    var tracked = [];
+    try { tracked = JSON.parse(sessionStorage.getItem(key) || '[]'); } catch (e) {}
+    if (tracked.indexOf(id) !== -1) return;
+    if (typeof fbq === 'function') {
+      fbq('track', 'CompleteRegistration', { content_name: CONFIG.CONTENT_NAME }, { eventID: id });
+    }
+    tracked.push(id);
+    try { sessionStorage.setItem(key, JSON.stringify(tracked)); } catch (e) {}
+  }
+
+  function showFormError(msg) {
+    formError.textContent = msg;
+    formError.classList.add('is-visible');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) return;
+    formError.classList.remove('is-visible');
+
+    if (!openDates().length) { showClosed(); return; }
+
+    var d = collect();
+    var errors = validate(d);
+    var keys = Object.keys(errors);
+    if (keys.length) {
+      var first = form.querySelector('[data-field="' + keys[0] + '"] input:not([disabled]), [data-field="' + keys[0] + '"] textarea');
+      if (first) first.focus();
+      return;
+    }
+
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送信中…';
+
+    var payload = {
+      submissionId: submissionId,
+      date: d.date,
+      name: d.name,
+      salon: d.salon,
+      pref: d.pref,
+      city: d.city,
+      position: d.position,
+      email: d.email,
+      phone: d.phone,
+      question: d.question,
+      agree: d.agree,
+      website: form.elements.website.value,
+      utm: getUtm()
+    };
+
+    fetch(CONFIG.GAS_URL, {
+      method: 'POST',
+      // text/plain にすると事前確認（プリフライト）なしで Apps Script に送れる
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        if (json && json.ok) {
+          formBox.innerHTML = '<p class="form-done" role="status">お申し込みありがとうございます。<br>ご入力のメールアドレスに、参加URLと参加の手順をお送りしました。</p>';
+          trackComplete(submissionId);
+          return;
+        }
+        if (json && json.error === 'closed') { showClosed(); return; }
+        if (json && json.fields) {
+          Object.keys(json.fields).forEach(function (k) { setError(k, json.fields[k]); });
+        }
+        throw new Error('rejected');
+      })
+      .catch(function () {
+        if (!document.body.contains(submitBtn)) return;
+        showFormError('送信できませんでした。お手数ですが、時間をおいてもう一度お試しください。');
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '無料で参加を申し込む';
+      });
+  });
+})();
+</script>
+</body>
+</html>
