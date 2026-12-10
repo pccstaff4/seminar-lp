@@ -458,8 +458,13 @@ h3 {
     column-gap: 20px;
     align-items: start;
   }
-  .case .case-video { grid-column: 1; grid-row: 1 / span 6; margin: 0; }
-  .case > *:not(.case-video) { grid-column: 2; }
+  .case .case-salon,
+  .case h3,
+  .case .case-voice { grid-column: 1 / -1; }
+  .case h3 { margin-bottom: 14px; }
+  .case .case-video { grid-column: 1; grid-row: 3 / span 2; margin: 0; }
+  .case > p:not(.case-salon):not(.case-voice) { grid-column: 2; }
+  .case .case-voice { margin-top: 14px; }
   .speaker {
     flex-direction: row;
     align-items: center;
