@@ -1,13 +1,12 @@
 /**
- * BEST SALON REPORT 無料オンラインセミナー（2027年1月・ひとりオーナー向け）申し込み受付
+ * BEST SALON REPORT 無料オンラインセミナー（2026年12月・ひとりオーナー向け）申し込み受付
  *
  * 11月のセミナー（リポジトリ直下の gas/Code.gs）とは別の Apps Script プロジェクトとして使います。
  * 「プロジェクトの設定 → スクリプト プロパティ」に次を登録してください。
  *   SPREADSHEET_ID       申し込みを保存するスプレッドシートのID
- *   ZOOM_URL_20270126    1日目のZoomのURL
- *   ZOOM_URL_20270129    2日目のZoomのURL（両日同じURLなら ZOOM_URL だけでも可）
- *   ZOOM_URL             （任意）日ごとのURLがないときに使う共通のURL
- * 手順は README.md の「2027年1月のLP」を参照してください。
+ *   ZOOM_URL             ZoomのURL（2日とも同じURL）
+ *   ZOOM_URL_20261221 / ZOOM_URL_20261222  （任意）日ごとにURLを分けるときだけ
+ * 手順は README.md の「2026年12月のLP」を参照してください。
  */
 
 // ===== 差し替える値（ZoomのURL・スプレッドシートIDはスクリプト プロパティに入れる） =====
@@ -19,7 +18,7 @@ var CONFIG = {
   // 申し込みがあったことを知らせる社内向けメールの宛先
   NOTIFY_TO: 'support@pccinc.jp',
   // 保存先のシート名
-  SHEET_NAME: '202701申し込み',
+  SHEET_NAME: '202612申し込み',
   SEMINAR_TITLE: 'ひとりオーナーのための、美容室AI対策セミナー',
   // 前日リマインドを送る時刻（開催日の前日の何時から）
   DAY_BEFORE_HOUR: 18,
@@ -27,19 +26,18 @@ var CONFIG = {
   SAME_DAY_MINUTES: 60
 };
 
-// 開催日（どちらも仮）。キーは 202701/index.html の CONFIG.DATES の value と同じにする
-// 2日目を録画配信にするときは label・mail を「（録画配信）」入りに変える
+// 開催日（2日ともライブ・同じ内容）。キーは 202612/index.html の CONFIG.DATES の value と同じにする
 var DATES = {
-  '2027-01-26': {
-    label: '1月26日（火）14:00〜15:00',
-    mail: '2027年1月26日（火）14:00〜15:00',
-    start: '2027-01-26T14:00:00+09:00',
-    startText: '14:00'
+  '2026-12-21': {
+    label: '12月21日（月）19:00〜20:00',
+    mail: '2026年12月21日（月）19:00〜20:00',
+    start: '2026-12-21T19:00:00+09:00',
+    startText: '19:00'
   },
-  '2027-01-29': {
-    label: '1月29日（金）19:00〜20:00',
-    mail: '2027年1月29日（金）19:00〜20:00',
-    start: '2027-01-29T19:00:00+09:00',
+  '2026-12-22': {
+    label: '12月22日（火）19:00〜20:00',
+    mail: '2026年12月22日（火）19:00〜20:00',
+    start: '2026-12-22T19:00:00+09:00',
     startText: '19:00'
   }
 };
@@ -79,12 +77,12 @@ function setupReminderTrigger() {
 
 /** 自動返信メールの文面を確認する（自分宛てにテスト送信） */
 function sendTestMail() {
-  sendReply_({ name: 'テスト', date: '2027-01-26', email: Session.getActiveUser().getEmail() });
+  sendReply_({ name: 'テスト', date: '2026-12-21', email: Session.getActiveUser().getEmail() });
 }
 
 /** リマインドメールの文面を確認する（自分宛てにテスト送信） */
 function sendTestReminders() {
-  var d = { name: 'テスト', date: '2027-01-26', email: Session.getActiveUser().getEmail() };
+  var d = { name: 'テスト', date: '2026-12-21', email: Session.getActiveUser().getEmail() };
   sendReminder_(d, 'before');
   sendReminder_(d, 'same');
 }
@@ -94,7 +92,7 @@ function sendTestNotify() {
   sendNotify_({
     submissionId: 'テスト',
     receivedAt: Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm:ss'),
-    date: '2027-01-26',
+    date: '2026-12-21',
     name: 'テスト',
     salon: 'テストサロン',
     pref: '東京都',
@@ -392,9 +390,9 @@ function sendReminder_(d, kind) {
 }
 
 function sendNotify_(d) {
-  var subject = '【BSRセミナー 1月】お申し込みがありました（' + DATES[d.date].label + '）';
+  var subject = '【BSRセミナー 12月】お申し込みがありました（' + DATES[d.date].label + '）';
   var body = [
-    'BEST SALON REPORT 無料オンラインセミナー（2027年1月・ひとりオーナー向け）のLPからお申し込みがありました。',
+    'BEST SALON REPORT 無料オンラインセミナー（2026年12月・ひとりオーナー向け）のLPからお申し込みがありました。',
     '',
     '受付番号：' + d.submissionId,
     '申込日時：' + d.receivedAt,
