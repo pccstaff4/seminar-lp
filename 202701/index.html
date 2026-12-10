@@ -165,6 +165,40 @@ h3 {
 .case p:last-child { margin-bottom: 0; }
 .case-voice { padding: 12px 14px; border-radius: 4px; background: var(--cream); }
 .case-voice span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.case-video {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+}
+.case-video img { width: 100%; height: 100%; object-fit: cover; }
+.case-video .play {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 68px; height: 48px;
+  margin: -24px 0 0 -34px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.72);
+}
+.case-video .play::after {
+  content: '';
+  position: absolute;
+  left: 28px; top: 14px;
+  border-left: 16px solid #fff;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+.case-video:hover .play,
+.case-video:focus-visible .play { background: #FF0000; }
+.case-video:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.case-video iframe { width: 100%; height: 100%; border: 0; }
 
 /* 開催概要 */
 .outline { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -515,12 +549,20 @@ h3 {
     <section>
       <h2>強みを言葉にしたサロンに、起きていること</h2>
       <div class="case">
+        <button type="button" class="case-video js-video" data-video-id="Fe7RpzUXgfg" aria-label="barber nil様の事例動画を再生（YouTube）">
+          <img src="https://i.ytimg.com/vi/Fe7RpzUXgfg/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </button>
         <p class="case-salon">barber nil様（武蔵小杉・1席のみのプライベート理容室）</p>
         <h3>ひとりで営むサロンが、大手クーポンサイトに頼らず集客</h3>
         <p>「雨」をテーマにした1席だけのメンズ専門バーバー。お店のこだわりを言葉にしてメディアで発信し、「武蔵小杉 理容室」などのGoogle検索で上位に表示されるようになりました。</p>
         <p>大手広告を使わずに毎月安定して新規のお客様が来店し、カット8,800円という価格でも、予約は2ヶ月先まで埋まる人気店に成長しています。</p>
       </div>
       <div class="case">
+        <button type="button" class="case-video js-video" data-video-id="r4Yss12NbOQ" aria-label="ZA/ZA AOYAMA様の事例動画を再生（YouTube）">
+          <img src="https://i.ytimg.com/vi/r4Yss12NbOQ/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </button>
         <p class="case-salon">ZA/ZA AOYAMA様（東京・青山）</p>
         <h3>サロン紹介記事がAIの引用元に選ばれ、来店につながりました</h3>
         <p>ChatGPTなどのAIで美容室を探す人が増えていると感じ、AI検索の対策が必要だと考えていたZA/ZA AOYAMA様。BEST SALON REPORTの記事がAIの引用元によく使われていることに着目し、掲載を決めました。掲載後は、AI検索やGoogle検索をきっかけに来店されるお客様が増え、効果を実感されています。</p>
@@ -734,6 +776,22 @@ h3 {
     o.value = p;
     o.textContent = p;
     prefSelect.appendChild(o);
+  });
+
+  // 事例動画：押したときだけYouTubeを読み込む（最初はサムネイルだけで軽く表示する）
+  Array.prototype.forEach.call(document.querySelectorAll('.js-video'), function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-video-id');
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+      iframe.title = btn.getAttribute('aria-label').replace('を再生（YouTube）', '');
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      var wrap = document.createElement('div');
+      wrap.className = 'case-video';
+      wrap.appendChild(iframe);
+      btn.parentNode.replaceChild(wrap, btn);
+    });
   });
 
   var form = document.getElementById('applyForm');
