@@ -86,7 +86,7 @@ python3 -m http.server 8000
 2. 「拡張機能 → Apps Script」に `202612/gas/Code.gs` の中身を貼り付けて保存
 3. スクリプト プロパティを登録
    - `SPREADSHEET_ID`：スプレッドシートのID
-   - `ZOOM_URL`：ZoomのURL（2日とも同じURL）
+   - `ZOOM_URL_20261221`・`ZOOM_URL_20261222`：日ごとのZoomミーティングのURL（ウェビナーではなく通常のミーティング。日ごとに別のURL）
 4. `setupSheet` を実行（「202612申し込み」シートに見出し行ができる）
 5. `setupReminderTrigger` を実行（15分ごとにリマインドを確認するトリガーができる）
 6. `sendTestMail`・`sendTestReminders`・`sendTestNotify` を実行して文面を確認
