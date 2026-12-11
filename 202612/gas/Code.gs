@@ -169,7 +169,8 @@ function doPost(e) {
     row[COL['市区町村']] = d.city;
     row[COL['役職']] = d.position;
     row[COL['メールアドレス']] = d.email;
-    row[COL['携帯電話番号']] = d.phone;
+    // 先頭の0が消えないよう、文字列として書き込む
+    row[COL['携帯電話番号']] = "'" + d.phone;
     row[COL['当日聞きたいこと']] = d.question;
     row[COL['utm_source']] = d.utm.utm_source;
     row[COL['utm_medium']] = d.utm.utm_medium;
