@@ -279,9 +279,13 @@ h3 {
   white-space: nowrap;
 }
 .speaker-text .speaker-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
-.speaker-text .speaker-site { margin-top: 14px; font-size: 14px; }
-.speaker-site a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.speaker-site a::after { content: " ↗"; }
+.speaker-text .speaker-site { margin-top: 18px; font-size: 14px; text-align: left; }
+.speaker-site-lead { display: block; margin-bottom: 8px; color: var(--muted); }
+.site-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 10px 20px; border: 1.5px solid currentColor; border-radius: 999px; color: inherit; font-weight: 700; text-decoration: none; }
+.site-btn:hover { background: rgba(0,0,0,.04); }
+.site-btn::after { content: "↗"; }
+.form-done-site { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid rgba(0,0,0,.12); font-size: 14px; line-height: 1.8; text-align: center; }
+.form-done-site .site-btn { margin-top: 10px; }
 
 /* フォーム */
 .form-box {
@@ -603,7 +607,7 @@ h3 {
           </ul>
           <p>2006年に株式会社P.C.C.を設立し、2008年に美容室情報サイト「BEST SALON REPORT」を立ち上げ。15年以上にわたって美容室の集客とブランドづくりを支援し、全国300店舗以上のサロンに関わってきました。サロンの強みやこだわりを取材して言葉にし、お客様に届ける仕組みづくりに取り組んでいます。</p>
           <p class="speaker-note">※実績は2026年12月時点</p>
-          <p class="speaker-site"><a id="siteLink" href="https://www.pccinc.jp/?utm_source=seminar_lp&amp;utm_medium=referral&amp;utm_campaign=seminar_202612" target="_blank" rel="noopener">株式会社P.C.C.の公式サイトを見る<span class="visually-hidden">（新しいタブで開きます）</span></a></p>
+          <p class="speaker-site"><span class="speaker-site-lead">セミナーの前に、講師の会社の取り組みを知っておきたい方はこちら</span><a id="siteLink" class="site-btn" href="https://www.pccinc.jp/?utm_source=seminar_lp&amp;utm_medium=referral&amp;utm_campaign=seminar_202612" target="_blank" rel="noopener">株式会社P.C.C.の公式サイト<span class="visually-hidden">（新しいタブで開きます）</span></a></p>
         </div>
       </div>
     </section>
@@ -988,7 +992,11 @@ h3 {
       .then(function (res) { return res.json(); })
       .then(function (json) {
         if (json && json.ok) {
-          formBox.innerHTML = '<p class="form-done" role="status">お申し込みありがとうございます。<br>ご入力のメールアドレスに、参加URLと参加の手順をお送りしました。</p>';
+          formBox.innerHTML = '<p class="form-done" role="status">お申し込みありがとうございます。<br>ご入力のメールアドレスに、参加URLと参加の手順をお送りしました。</p>' +
+            '<p class="form-done-site">当日までに、講師が代表を務めるP.C.C.の取り組みをご覧いただくと、セミナーのお話がより伝わりやすくなります。<br>' +
+            '<a id="siteLinkDone" class="site-btn" href="https://www.pccinc.jp/?utm_source=seminar_lp&amp;utm_medium=referral&amp;utm_campaign=seminar_202612&amp;utm_content=thanks" target="_blank" rel="noopener">公式サイトを見る<span class="visually-hidden">（新しいタブで開きます）</span></a></p>';
+          var siteDone = document.getElementById('siteLinkDone');
+          if (siteDone) siteDone.addEventListener('click', function () { track('SeminarSiteClick', true); });
           trackComplete(submissionId);
           return;
         }
