@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>セミナーアンケート｜ひとりオーナーのための、美容室AI対策セミナー｜BEST SALON REPORT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #24325B;
+  --beige: #F4EEE3;
+  --white: #FFFFFF;
+  --cream: #FBF7F0;
+  --salmon: #E8A99A;
+  --mustard: #E3C766;
+  --text: #24325B;
+  --muted: #5A6480;
+  --error: #C0392B;
+  --border: #D9D3C7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--beige);
+  color: var(--text);
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+a { color: var(--navy); }
+p { margin: 0 0 12px; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 16px; }
+.head {
+  margin: 0 -16px 20px;
+  padding: 24px 20px 20px;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+.head .eyebrow { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.08em; color: var(--mustard); font-weight: 700; }
+.head h1 { margin: 0 0 8px; font-size: 20px; line-height: 1.5; }
+.head .lead { margin: 0; font-size: 14px; line-height: 1.8; }
+.form-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 16px;
+}
+.field { margin-bottom: 22px; }
+.field > label,
+.field > .label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 15px; }
+.note { display: block; margin: -2px 0 8px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.req, .opt {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.7;
+  vertical-align: 1px;
+}
+.req { background: var(--navy); color: var(--white); }
+.opt { background: var(--border); color: var(--navy); }
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #A9A396;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+}
+.field textarea { min-height: 96px; resize: vertical; }
+.field input::placeholder,
+.field textarea::placeholder { color: #8C8C8C; }
+.field input:focus,
+.field textarea:focus { outline: 2px solid var(--navy); outline-offset: 0; }
+.field.has-error input[type="text"],
+.field.has-error input[type="email"],
+.field.has-error input[type="tel"] { border-color: var(--error); }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  margin-bottom: 6px;
+  border: 1px solid #A9A396;
+  border-radius: 4px;
+  background: var(--white);
+  cursor: pointer;
+  font-weight: 400;
+}
+.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--navy); flex-shrink: 0; }
+.field.has-error .choice { border-color: var(--error); }
+.error-msg { display: none; margin-top: 4px; color: var(--error); font-size: 14px; font-weight: 700; }
+.field.has-error .error-msg { display: block; }
+.req-when { display: none; }
+.phone-required .req-when { display: inline-block; }
+.phone-required .opt-when { display: none; }
+.purpose { margin: 4px 0 12px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.form-error { display: none; margin: 0 0 8px; color: var(--error); font-size: 14px; font-weight: 700; text-align: center; }
+.form-error.is-visible { display: block; }
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin: 8px auto;
+  padding: 12px 24px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover { opacity: 0.88; }
+.btn:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.done { text-align: center; font-weight: 700; line-height: 1.9; }
+.done .sub { font-weight: 400; font-size: 14px; color: var(--muted); }
+.footer { margin-top: 24px; text-align: center; font-size: 13px; }
+.footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; list-style: none; margin: 0 0 8px; padding: 0; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.rights { margin: 0; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <p class="eyebrow">BEST SALON REPORT 無料オンラインセミナー</p>
+    <h1>ご参加ありがとうございました<br>アンケートへのご協力のお願い</h1>
+    <p class="lead">ひとりオーナーのための、美容室AI対策セミナー<br>今後のセミナーの参考にさせていただきます（1〜2分で終わります）</p>
+  </header>
+
+  <main class="form-box" id="formBox">
+    <form id="surveyForm" novalidate>
+      <div class="field" data-field="date">
+        <span class="label" id="dateLabel">ご参加いただいた日<span class="req">必須</span></span>
+        <div role="radiogroup" aria-labelledby="dateLabel">
+          <label class="choice"><input type="radio" name="date" value="2026-12-21"><span>12月21日（月）</span></label>
+          <label class="choice"><input type="radio" name="date" value="2026-12-22"><span>12月22日（火）</span></label>
+        </div>
+        <p class="error-msg" id="err-date"></p>
+      </div>
+
+      <div class="field" data-field="email">
+        <label for="email">メールアドレス<span class="req">必須</span></label>
+        <span class="note">セミナーにお申し込みいただいたときのアドレスをご入力ください</span>
+        <input type="email" id="email" name="email" placeholder="例）info@example.com" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="err-email">
+        <p class="error-msg" id="err-email"></p>
+      </div>
+
+      <div class="field" data-field="salon">
+        <label for="salon">サロン名（または会社名）<span class="req">必須</span></label>
+        <input type="text" id="salon" name="salon" placeholder="例）Hair Salon ◯◯" autocomplete="organization" maxlength="100" aria-describedby="err-salon">
+        <p class="error-msg" id="err-salon"></p>
+      </div>
+
+      <div class="field" data-field="area">
+        <label for="area">サロンの所在地（都道府県・市区町村）<span class="req">必須</span></label>
+        <span class="note">例：東京都渋谷区、大阪府大阪市、神奈川県横浜市 など</span>
+        <input type="text" id="area" name="area" placeholder="例）東京都渋谷区" maxlength="60" aria-describedby="err-area">
+        <p class="error-msg" id="err-area"></p>
+      </div>
+
+      <div class="field" data-field="name">
+        <label for="name">ご担当者名（お名前）<span class="req">必須</span></label>
+        <input type="text" id="name" name="name" placeholder="例）山田 花子" autocomplete="name" maxlength="50" aria-describedby="err-name">
+        <p class="error-msg" id="err-name"></p>
+      </div>
+
+      <div class="field" data-field="position">
+        <span class="label" id="positionLabel">現在の役職・お立場<span class="req">必須</span></span>
+        <div role="radiogroup" aria-labelledby="positionLabel">
+          <label class="choice"><input type="radio" name="position" value="オーナー・経営者"><span>オーナー・経営者</span></label>
+          <label class="choice"><input type="radio" name="position" value="店長・マネージャー"><span>店長・マネージャー</span></label>
+          <label class="choice"><input type="radio" name="position" value="スタイリスト・スタッフ"><span>スタイリスト・スタッフ</span></label>
+          <label class="choice"><input type="radio" name="position" value="広報・Web・SNS担当者"><span>広報・Web・SNS担当者</span></label>
+          <label class="choice"><input type="radio" name="position" value="その他"><span>その他</span></label>
+        </div>
+        <p class="error-msg" id="err-position"></p>
+      </div>
+
+      <div class="field" data-field="useful">
+        <label for="useful">特に参考になった・興味を持ったテーマがあれば教えてください<span class="opt">任意</span></label>
+        <textarea id="useful" name="useful" maxlength="1000" placeholder="例）AIがサロンを選ぶ仕組みの話"></textarea>
+      </div>
+
+      <div class="field" data-field="worry">
+        <label for="worry">現在のサロン運営でお悩みのことや、今後セミナーで取り上げてほしいテーマがあれば教えてください<span class="opt">任意</span></label>
+        <textarea id="worry" name="worry" maxlength="1000"></textarea>
+      </div>
+
+      <div class="field" data-field="consult">
+        <span class="label" id="consultLabel">個別相談や詳しいご案内をご希望されますか？<span class="req">必須</span></span>
+        <div role="radiogroup" aria-labelledby="consultLabel">
+          <label class="choice"><input type="radio" name="consult" value="個別相談（無料）を希望する"><span>個別相談（無料）を希望する</span></label>
+          <label class="choice"><input type="radio" name="consult" value="まずは資料・詳細案内だけ受け取りたい"><span>まずは資料・詳細案内だけ受け取りたい</span></label>
+          <label class="choice"><input type="radio" name="consult" value="今回は希望しない"><span>今回は希望しない</span></label>
+        </div>
+        <p class="error-msg" id="err-consult"></p>
+      </div>
+
+      <div class="field" data-field="phone" id="phoneField">
+        <label for="phone">日中連絡が取れる電話番号<span class="req req-when">必須</span><span class="opt opt-when">任意</span></label>
+        <span class="note">個別相談をご希望の方はご入力ください。サロンのお電話・携帯電話どちらでも構いません（例：03-1234-5678／090-1234-5678）</span>
+        <input type="tel" id="phone" name="phone" placeholder="例）090-1234-5678" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="err-phone">
+        <p class="error-msg" id="err-phone"></p>
+      </div>
+
+      <p class="purpose">ご入力いただいた情報は、セミナーの改善と、個別相談・資料のご案内に使用します。詳しくは<a href="https://www.pccinc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。</p>
+
+      <!-- 迷惑な自動送信対策（人には見えない項目） -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="form-error" id="formError" role="alert"></p>
+      <button type="submit" class="btn" id="submitBtn">アンケートを送信する</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <ul>
+      <li><a href="https://www.bestsalonreport.jp" target="_blank" rel="noopener">BEST SALON REPORT</a></li>
+      <li><a href="https://www.pccinc.jp/" target="_blank" rel="noopener">株式会社P.C.C.</a></li>
+      <li><a href="https://www.pccinc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a></li>
+    </ul>
+    <p class="rights">© 2026 株式会社P.C.C. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // ===== 差し替える値はここだけ =====
+  var CONFIG = {
+    // 申込LPと同じ Apps Script ウェブアプリのURL（202612/gas/Code.gs）
+    GAS_URL: 'https://script.google.com/macros/s/AKfycbwUxppPTXQphsi8DPynSKm1vQ9gA66HSPbKcEzHezrhXupxT08ZlIFH-PmmCZwEH1pf/exec'
+  };
+  // =================================
+
+  var form = document.getElementById('surveyForm');
+  var formBox = document.getElementById('formBox');
+  var formError = document.getElementById('formError');
+  var submitBtn = document.getElementById('submitBtn');
+  var phoneField = document.getElementById('phoneField');
+  var submitting = false;
+  var submissionId = 'sv_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var PHONE_RE = /^0\d{1,4}-?\d{1,4}-?\d{3,4}$/;
+  var CONSULT = '個別相談（無料）を希望する';
+
+  function toHalf(s) {
+    return s.replace(/[０-９Ａ-Ｚａ-ｚ＠．＿＋]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    }).replace(/[ー－―‐−]/g, '-');
+  }
+
+  // お礼メールなどで ?email=… 付きのURLを開いたときは、メールアドレスを最初から入れておく
+  try {
+    var params = new URLSearchParams(location.search);
+    var pre = params.get('email') || params.get('e');
+    if (pre && EMAIL_RE.test(pre.trim())) form.elements.email.value = pre.trim();
+    var preDate = params.get('date');
+    if (preDate) {
+      var r = form.querySelector('input[name="date"][value="' + preDate.replace(/[^0-9-]/g, '') + '"]');
+      if (r) r.checked = true;
+    }
+  } catch (e) {}
+
+  function radioValue(name) {
+    var c = form.querySelector('input[name="' + name + '"]:checked');
+    return c ? c.value : '';
+  }
+
+  function updatePhoneRequired() {
+    phoneField.classList.toggle('phone-required', radioValue('consult') === CONSULT);
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'consult') updatePhoneRequired();
+  });
+
+  function setError(key, msg) {
+    var field = form.querySelector('[data-field="' + key + '"]');
+    var el = document.getElementById('err-' + key);
+    if (!field || !el) return;
+    field.classList.toggle('has-error', !!msg);
+    el.textContent = msg || '';
+  }
+
+  function collect() {
+    return {
+      date: radioValue('date'),
+      email: toHalf(form.elements.email.value.trim()),
+      salon: form.elements.salon.value.trim(),
+      area: form.elements.area.value.trim(),
+      name: form.elements.name.value.trim(),
+      position: radioValue('position'),
+      useful: form.elements.useful.value.trim(),
+      worry: form.elements.worry.value.trim(),
+      consult: radioValue('consult'),
+      phone: toHalf(form.elements.phone.value.trim())
+    };
+  }
+
+  function validate(d) {
+    var errors = {};
+    if (!d.date) errors.date = 'ご参加いただいた日を選択してください';
+    if (!d.email) errors.email = 'メールアドレスを入力してください';
+    else if (!EMAIL_RE.test(d.email)) errors.email = 'メールアドレスの形式が正しくありません';
+    if (!d.salon) errors.salon = 'サロン名を入力してください';
+    if (!d.area) errors.area = 'サロンの所在地を入力してください';
+    if (!d.name) errors.name = 'お名前を入力してください';
+    if (!d.position) errors.position = '役職・お立場を選択してください';
+    if (!d.consult) errors.consult = 'いずれかを選択してください';
+    if (d.consult === CONSULT && !d.phone) errors.phone = '個別相談をご希望の方は、電話番号を入力してください';
+    else if (d.phone && !PHONE_RE.test(d.phone)) errors.phone = '電話番号の形式が正しくありません（例：090-1234-5678）';
+    ['date', 'email', 'salon', 'area', 'name', 'position', 'consult', 'phone'].forEach(function (k) { setError(k, errors[k]); });
+    return errors;
+  }
+
+  function clearOnEdit(e) {
+    var field = e.target.closest('.field');
+    if (field && field.classList.contains('has-error')) setError(field.getAttribute('data-field'), '');
+  }
+  form.addEventListener('input', clearOnEdit);
+  form.addEventListener('change', clearOnEdit);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) return;
+    formError.classList.remove('is-visible');
+
+    var d = collect();
+    var keys = Object.keys(validate(d));
+    if (keys.length) {
+      var first = form.querySelector('[data-field="' + keys[0] + '"] input, [data-field="' + keys[0] + '"] textarea');
+      if (first) first.focus();
+      return;
+    }
+
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送信中…';
+
+    var payload = {
+      type: 'survey',
+      submissionId: submissionId,
+      date: d.date,
+      email: d.email,
+      salon: d.salon,
+      area: d.area,
+      name: d.name,
+      position: d.position,
+      useful: d.useful,
+      worry: d.worry,
+      consult: d.consult,
+      phone: d.phone,
+      website: form.elements.website.value
+    };
+
+    fetch(CONFIG.GAS_URL, {
+      method: 'POST',
+      // text/plain にすると事前確認（プリフライト）なしで Apps Script に送れる
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        if (json && json.ok) {
+          formBox.innerHTML = '<p class="done" role="status">アンケートへのご協力、ありがとうございました。<br>' +
+            '<span class="sub">いただいたご意見は、今後のセミナーづくりに活かしてまいります。' +
+            (d.consult === CONSULT ? '<br>個別相談については、担当者より改めてご連絡いたします。' : '') +
+            '</span></p>';
+          window.scrollTo(0, 0);
+          return;
+        }
+        if (json && json.fields) {
+          Object.keys(json.fields).forEach(function (k) { setError(k, json.fields[k]); });
+        }
+        throw new Error('rejected');
+      })
+      .catch(function () {
+        if (!document.body.contains(submitBtn)) return;
+        formError.textContent = '送信できませんでした。お手数ですが、時間をおいてもう一度お試しください。';
+        formError.classList.add('is-visible');
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'アンケートを送信する';
+      });
+  });
+})();
+</script>
+</body>
+</html>
