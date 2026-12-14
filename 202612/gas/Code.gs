@@ -119,6 +119,11 @@ function doPost(e) {
     return json_({ ok: false, error: 'bad_request' });
   }
 
+  // アンケート（202612/survey/）は、申込の受付終了後も受け付ける
+  if (data.type === 'survey') {
+    return handleSurvey_(data);
+  }
+
   if (!hasOpenDate_()) {
     return json_({ ok: false, error: 'closed' });
   }
@@ -201,6 +206,157 @@ function doPost(e) {
   }
 
   return json_({ ok: true });
+}
+
+// ===== アンケート =====
+var SURVEY_SHEET_NAME = '202612アンケート';
+var SURVEY_HEADERS = [
+  '回答日時', '参加日', 'メールアドレス', 'サロン名', '所在地', 'お名前', '役職',
+  '参考になったテーマ', 'お悩み・取り上げてほしいテーマ', '個別相談の希望', '電話番号', '申込シートとの照合'
+];
+var SURVEY_CONSULT = ['個別相談（無料）を希望する', 'まずは資料・詳細案内だけ受け取りたい', '今回は希望しない'];
+var SURVEY_POSITIONS = ['オーナー・経営者', '店長・マネージャー', 'スタイリスト・スタッフ', '広報・Web・SNS担当者', 'その他'];
+var TEL_RE = /^0\d{1,4}-?\d{1,4}-?\d{3,4}$/;
+
+/**
+ * アンケートの回答を「202612アンケート」シートに保存し、
+ * 申込シートでメールアドレスが一致する行の「アンケート回答」に回答日時を入れる
+ */
+function handleSurvey_(data) {
+  if (data.website) return json_({ ok: false, error: 'bad_request' });
+
+  var d = {
+    submissionId: str_(data.submissionId, 100),
+    date: str_(data.date, 20),
+    email: toHalf_(str_(data.email, 254)),
+    salon: str_(data.salon, 100),
+    area: str_(data.area, 60),
+    name: str_(data.name, 50),
+    position: str_(data.position, 50),
+    useful: str_(data.useful, 1000),
+    worry: str_(data.worry, 1000),
+    consult: str_(data.consult, 50),
+    phone: toHalf_(str_(data.phone, 20))
+  };
+
+  var f = {};
+  if (!DATES[d.date]) f.date = 'ご参加いただいた日を選択してください';
+  if (!EMAIL_RE.test(d.email)) f.email = 'メールアドレスの形式が正しくありません';
+  if (!d.salon) f.salon = 'サロン名を入力してください';
+  if (!d.area) f.area = 'サロンの所在地を入力してください';
+  if (!d.name) f.name = 'お名前を入力してください';
+  if (SURVEY_POSITIONS.indexOf(d.position) === -1) f.position = '役職・お立場を選択してください';
+  if (SURVEY_CONSULT.indexOf(d.consult) === -1) f.consult = 'いずれかを選択してください';
+  if (d.consult === SURVEY_CONSULT[0] && !d.phone) f.phone = '個別相談をご希望の方は、電話番号を入力してください';
+  else if (d.phone && !TEL_RE.test(d.phone)) f.phone = '電話番号の形式が正しくありません（例：090-1234-5678）';
+  if (Object.keys(f).length) return json_({ ok: false, error: 'invalid', fields: f });
+
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+  } catch (err) {
+    return json_({ ok: false, error: 'busy' });
+  }
+
+  try {
+    var cache = CacheService.getScriptCache();
+    var cacheKey = 'sub_' + d.submissionId;
+    if (d.submissionId && cache.get(cacheKey)) return json_({ ok: true });
+
+    d.receivedAt = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm:ss');
+    d.match = markSurveyAnswered_(d.email, d.receivedAt);
+
+    var sheet = getSurveySheet_();
+    sheet.appendRow([
+      d.receivedAt, DATES[d.date].label, d.email, d.salon, d.area, d.name, d.position,
+      d.useful, d.worry, d.consult, d.phone ? "'" + d.phone : '', d.match
+    ].map(safeCell_));
+    SpreadsheetApp.flush();
+
+    if (d.submissionId) cache.put(cacheKey, '1', 21600);
+  } catch (err) {
+    console.error('アンケートの保存に失敗しました', err);
+    return json_({ ok: false, error: 'server' });
+  } finally {
+    lock.releaseLock();
+  }
+
+  try {
+    sendSurveyNotify_(d);
+  } catch (err) {
+    console.error('アンケート通知メールの送信に失敗しました', err);
+  }
+  return json_({ ok: true });
+}
+
+/** 申込シートで同じメールアドレスの行を探し、「アンケート回答」に回答日時を入れる。照合結果を返す */
+function markSurveyAnswered_(email, at) {
+  var sheet = getSheet_();
+  var last = sheet.getLastRow();
+  if (last < 2) return '申込なし';
+  var emails = sheet.getRange(2, COL['メールアドレス'] + 1, last - 1, 1).getValues();
+  var target = email.toLowerCase();
+  var rows = [];
+  emails.forEach(function (r, i) {
+    if (String(r[0]).trim().toLowerCase() === target) rows.push(i + 2);
+  });
+  rows.forEach(function (rowNo) {
+    sheet.getRange(rowNo, COL['アンケート回答'] + 1).setValue(at);
+  });
+  return rows.length ? '一致（申込シート ' + rows.join('・') + '行目）' : '申込なし（アドレス違いの可能性）';
+}
+
+function getSurveySheet_() {
+  var ss = SpreadsheetApp.openById(getProps_().spreadsheetId);
+  var sheet = ss.getSheetByName(SURVEY_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SURVEY_SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(SURVEY_HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, SURVEY_HEADERS.length).setFontWeight('bold');
+  }
+  return sheet;
+}
+
+function sendSurveyNotify_(d) {
+  var flag = d.consult === SURVEY_CONSULT[0] ? '（個別相談を希望）' : d.consult === SURVEY_CONSULT[1] ? '（資料・案内を希望）' : '';
+  var subject = '【BSRセミナー 12月】アンケートの回答がありました' + flag;
+  var body = [
+    'セミナーのアンケートに回答がありました。',
+    '',
+    '回答日時：' + d.receivedAt,
+    '申込シートとの照合：' + d.match,
+    '',
+    '【参加日】' + DATES[d.date].label,
+    '【サロン名】' + d.salon,
+    '【所在地】' + d.area,
+    '【お名前】' + d.name,
+    '【役職】' + d.position,
+    '【メール】' + d.email,
+    '【電話番号】' + (d.phone || '（未入力）'),
+    '',
+    '【個別相談の希望】',
+    d.consult,
+    '',
+    '【参考になったテーマ】',
+    d.useful || '（未入力）',
+    '',
+    '【お悩み・取り上げてほしいテーマ】',
+    d.worry || '（未入力）'
+  ].join('\n');
+  sendMail_(CONFIG.NOTIFY_TO, subject, body, d.email);
+}
+
+/** アンケートの社内通知を確認する（NOTIFY_TO 宛てにテスト送信。シートには書き込まない） */
+function sendTestSurveyNotify() {
+  sendSurveyNotify_({
+    receivedAt: Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm:ss'),
+    match: 'テスト', date: '2026-12-21', salon: 'テストサロン', area: '東京都渋谷区', name: 'テスト',
+    position: 'オーナー・経営者', email: Session.getActiveUser().getEmail(), phone: '',
+    consult: SURVEY_CONSULT[0], useful: '', worry: ''
+  });
 }
 
 /**
