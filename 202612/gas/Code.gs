@@ -212,8 +212,12 @@ function doPost(e) {
 var SURVEY_SHEET_NAME = '202612アンケート';
 var SURVEY_HEADERS = [
   '回答日時', '参加日', 'メールアドレス', 'サロン名', '所在地', 'お名前', '役職',
-  '参考になったテーマ', 'お悩み・取り上げてほしいテーマ', '個別相談の希望', '電話番号', '申込シートとの照合'
+  '参考になったテーマ', 'お悩み・取り上げてほしいテーマ', '個別相談の希望', '電話番号', '申込シートとの照合',
+  '新規の予約枠の空き（1か月あたり）', '増やしたい新規客数（1か月あたり）'
 ];
+// 12/22 追加の2問。12/21の回答の列がずれないよう、列は右に足している
+var SURVEY_SLOTS = ['ある', 'ない'];
+var SURVEY_INCREASE = ['10名以上増やしたい', '5名ほど増やしたい'];
 var SURVEY_CONSULT = ['個別相談（無料）を希望する', 'まずは資料・詳細案内だけ受け取りたい', '今回は希望しない'];
 var SURVEY_POSITIONS = ['オーナー・経営者', '店長・マネージャー', 'スタイリスト・スタッフ', '広報・Web・SNS担当者', 'その他'];
 var TEL_RE = /^0\d{1,4}-?\d{1,4}-?\d{3,4}$/;
@@ -235,6 +239,8 @@ function handleSurvey_(data) {
     position: str_(data.position, 50),
     useful: str_(data.useful, 1000),
     worry: str_(data.worry, 1000),
+    slots: str_(data.slots, 10),
+    increase: str_(data.increase, 30),
     consult: str_(data.consult, 50),
     phone: toHalf_(str_(data.phone, 20))
   };
@@ -250,6 +256,9 @@ function handleSurvey_(data) {
   if (d.consult === SURVEY_CONSULT[0] && !d.phone) f.phone = '個別相談をご希望の方は、電話番号を入力してください';
   else if (d.phone && !TEL_RE.test(d.phone)) f.phone = '電話番号の形式が正しくありません（例：090-1234-5678）';
   if (Object.keys(f).length) return json_({ ok: false, error: 'invalid', fields: f });
+  // 任意の2問。選択肢以外の値は空にし、空きが「ある」のときだけ人数を残す
+  if (SURVEY_SLOTS.indexOf(d.slots) === -1) d.slots = '';
+  if (d.slots !== 'ある' || SURVEY_INCREASE.indexOf(d.increase) === -1) d.increase = '';
 
   var lock = LockService.getScriptLock();
   try {
@@ -269,7 +278,8 @@ function handleSurvey_(data) {
     var sheet = getSurveySheet_();
     sheet.appendRow([
       d.receivedAt, DATES[d.date].label, d.email, d.salon, d.area, d.name, d.position,
-      d.useful, d.worry, d.consult, d.phone ? "'" + d.phone : '', d.match
+      d.useful, d.worry, d.consult, d.phone ? "'" + d.phone : '', d.match,
+      d.slots, d.increase
     ].map(safeCell_));
     SpreadsheetApp.flush();
 
@@ -316,6 +326,11 @@ function getSurveySheet_() {
     sheet.appendRow(SURVEY_HEADERS);
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, SURVEY_HEADERS.length).setFontWeight('bold');
+  } else if (sheet.getLastColumn() < SURVEY_HEADERS.length) {
+    // あとから足した質問の見出しを、1行目の右端に追加する
+    var from = sheet.getLastColumn() + 1;
+    var add = SURVEY_HEADERS.slice(from - 1);
+    sheet.getRange(1, from, 1, add.length).setValues([add]).setFontWeight('bold');
   }
   return sheet;
 }
@@ -340,11 +355,8 @@ function sendSurveyNotify_(d) {
     '【個別相談の希望】',
     d.consult,
     '',
-    '【参考になったテーマ】',
-    d.useful || '（未入力）',
-    '',
-    '【お悩み・取り上げてほしいテーマ】',
-    d.worry || '（未入力）'
+    '【新規の予約枠の空き（1か月あたり）】' + (d.slots || '（未回答）'),
+    '【増やしたい新規客数（1か月あたり）】' + (d.increase || (d.slots === 'ある' ? '（未回答）' : '―'))
   ].join('\n');
   sendMail_(CONFIG.NOTIFY_TO, subject, body, d.email);
 }
@@ -355,7 +367,7 @@ function sendTestSurveyNotify() {
     receivedAt: Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm:ss'),
     match: 'テスト', date: '2026-12-21', salon: 'テストサロン', area: '東京都渋谷区', name: 'テスト',
     position: 'オーナー・経営者', email: Session.getActiveUser().getEmail(), phone: '',
-    consult: SURVEY_CONSULT[0], useful: '', worry: ''
+    consult: SURVEY_CONSULT[0], useful: '', worry: '', slots: 'ある', increase: SURVEY_INCREASE[0]
   });
 }
 

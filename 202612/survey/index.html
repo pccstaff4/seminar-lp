@@ -101,6 +101,8 @@ p { margin: 0 0 12px; }
 }
 .choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--navy); flex-shrink: 0; }
 .field.has-error .choice { border-color: var(--error); }
+.field.is-disabled { opacity: 0.45; }
+.field.is-disabled .choice { cursor: not-allowed; background: #F2F2F2; }
 .error-msg { display: none; margin-top: 4px; color: var(--error); font-size: 14px; font-weight: 700; }
 .field.has-error .error-msg { display: block; }
 .req-when { display: none; }
@@ -195,14 +197,21 @@ p { margin: 0 0 12px; }
         <p class="error-msg" id="err-position"></p>
       </div>
 
-      <div class="field" data-field="useful">
-        <label for="useful">特に参考になった・興味を持ったテーマがあれば教えてください<span class="opt">任意</span></label>
-        <textarea id="useful" name="useful" maxlength="1000" placeholder="例）AIがサロンを選ぶ仕組みの話"></textarea>
+      <div class="field" data-field="slots">
+        <span class="label" id="slotsLabel">1か月あたりで、新規のお客様の予約枠に空きはございますか？<span class="opt">任意</span></span>
+        <div role="radiogroup" aria-labelledby="slotsLabel">
+          <label class="choice"><input type="radio" name="slots" value="ある"><span>ある</span></label>
+          <label class="choice"><input type="radio" name="slots" value="ない"><span>ない</span></label>
+        </div>
       </div>
 
-      <div class="field" data-field="worry">
-        <label for="worry">現在のサロン運営でお悩みのことや、今後セミナーで取り上げてほしいテーマがあれば教えてください<span class="opt">任意</span></label>
-        <textarea id="worry" name="worry" maxlength="1000"></textarea>
+      <div class="field is-disabled" data-field="increase" id="increaseField">
+        <span class="label" id="increaseLabel">新規のお客様を、1か月あたりどのくらい増やしていきたいですか？<span class="opt">任意</span></span>
+        <span class="note" id="increaseNote">上の質問で「ある」を選んだ方がお答えください</span>
+        <div role="radiogroup" aria-labelledby="increaseLabel" aria-describedby="increaseNote">
+          <label class="choice"><input type="radio" name="increase" value="10名以上増やしたい" disabled><span>10名以上増やしたい</span></label>
+          <label class="choice"><input type="radio" name="increase" value="5名ほど増やしたい" disabled><span>5名ほど増やしたい</span></label>
+        </div>
       </div>
 
       <div class="field" data-field="consult">
@@ -292,8 +301,20 @@ p { margin: 0 0 12px; }
   function updatePhoneRequired() {
     phoneField.classList.toggle('phone-required', radioValue('consult') === CONSULT);
   }
+  // 「予約枠に空きがある」を選んだときだけ、増やしたい人数を答えられるようにする
+  var increaseField = document.getElementById('increaseField');
+  function updateIncrease() {
+    var on = radioValue('slots') === 'ある';
+    increaseField.classList.toggle('is-disabled', !on);
+    form.querySelectorAll('input[name="increase"]').forEach(function (r) {
+      r.disabled = !on;
+      if (!on) r.checked = false;
+    });
+  }
+
   form.addEventListener('change', function (e) {
     if (e.target.name === 'consult') updatePhoneRequired();
+    if (e.target.name === 'slots') updateIncrease();
   });
 
   function setError(key, msg) {
@@ -312,8 +333,8 @@ p { margin: 0 0 12px; }
       area: form.elements.area.value.trim(),
       name: form.elements.name.value.trim(),
       position: radioValue('position'),
-      useful: form.elements.useful.value.trim(),
-      worry: form.elements.worry.value.trim(),
+      slots: radioValue('slots'),
+      increase: radioValue('slots') === 'ある' ? radioValue('increase') : '',
       consult: radioValue('consult'),
       phone: toHalf(form.elements.phone.value.trim())
     };
@@ -368,8 +389,8 @@ p { margin: 0 0 12px; }
       area: d.area,
       name: d.name,
       position: d.position,
-      useful: d.useful,
-      worry: d.worry,
+      slots: d.slots,
+      increase: d.increase,
       consult: d.consult,
       phone: d.phone,
       website: form.elements.website.value
